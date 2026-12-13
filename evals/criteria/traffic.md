@@ -1,0 +1,1 @@
+At best catch-up takes 3600 s. The deadline requires at least 1066.67 useful units/s total for like-sized work. Name an achievable change to throughput, retention or arrivals and preserve per-tenant latency and freshness. A priority label alone does not create capacity.

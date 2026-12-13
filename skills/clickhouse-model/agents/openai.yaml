@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Data Modeling
+  short_description: Choose a storage layout for the real read and write mix
+  default_prompt: Use $clickhouse-model to choose the simplest storage design that preserves the required history and performance.
+policy:
+  allow_implicit_invocation: true

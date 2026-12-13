@@ -1,0 +1,1 @@
+Require complete shards, distinguish global from local uniqueness and availability. Compare co-location, full local copies or a bounded global right side. Test missing and repeated keys under mixed routing. A definition alone cannot recover the stored result. Verify raw data, dependent targets and a new insertion after restore.

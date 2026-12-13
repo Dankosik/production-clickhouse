@@ -1,0 +1,1 @@
+Separate business identity from delivery and worker ownership, verify actual quarantine coordinates against original evidence, assess dependencies, fence old work, reconcile every target and use a complete per-partition frontier. A high offset cannot certify the interval.

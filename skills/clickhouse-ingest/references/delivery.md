@@ -1,0 +1,11 @@
+# Lose the reply after the effect
+
+Distinguish a business event ID, a revision, a source position and a ClickHouse insert block. A producer commit can authorize one business decision while transport redelivers it many times. One MergeTree block in one partition has a narrower atomicity boundary than a multi-partition write, multiple targets or an external offset commit. Verify durability settings and what the client actually waited for.
+
+Batch at the producer if it can meet freshness and part budgets. Otherwise inspect buffer fragmentation by node, query shape and settings. With async_insert, wait_for_async_insert=0 can acknowledge before parsing and persistent flush. With 1, check flush errors and the destination it reached. Monitor asynchronous_insert_log if enabled. A client timeout can still hide success.
+
+[retry.sql](retry.sql) tests a two-block deduplication window. An identical small block leaves two rows. Repacking the retry as two singleton blocks leaves four. After eviction a replay adds rows again. Check actual engine, deduplication log, time and count limits, settings on the first attempt and retry, stable order and block formation. A token must identify the same immutable intent and must never suppress new data. Verify the version-specific async and dependent-view behavior with an interrupted retry. Compare every target. If evidence is insufficient, reconcile from an authoritative ledger before advancing the checkpoint.
+
+For a snapshot plus CDC, align snapshot visibility with the log start. Check old and new identity, per-key order including ties within a transaction, before-images, partial columns, deletes, schema changes, truncation and retention during outages. PostgreSQL logical decoding can repeat changes after a crash. Verify whether the connector and reader preserve visibility of a whole source transaction. Kafka offsets order one partition. Losing an offset commit after insertion may redeliver the batch. A skipped poison record is a gap unless the consumer contract excludes it.
+
+Advance only a proven complete prefix per source partition, with a publication barrier if related changes must appear together. Test crash after insert, reordered replay beyond the window and restart during snapshot overlap. Preserve enough evidence to resolve the same business outcome across re-batching.

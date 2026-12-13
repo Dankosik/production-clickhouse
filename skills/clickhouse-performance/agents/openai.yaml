@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Performance
+  short_description: Diagnose slow reports, stale caches and resource pressure
+  default_prompt: Use $clickhouse-performance to identify the limiting stage and compare fixes on equivalent inputs.
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,1 @@
+Keep the verified latest result. State why explicit evidence of absence matters and why yesterday is not owed. Do not prescribe unnecessary replay. Check the publication pointer cannot regress if an old attempt returns.

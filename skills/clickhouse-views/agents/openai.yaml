@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Views & Reports
+  short_description: Design and repair incremental views or scheduled reports
+  default_prompt: Use $clickhouse-views to decide how this report should update and how to verify every required period.
+policy:
+  allow_implicit_invocation: true

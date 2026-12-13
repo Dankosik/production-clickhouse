@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Ingestion
+  short_description: Trace retries, consumer progress and write visibility
+  default_prompt: Use $clickhouse-ingest to trace what each acknowledgement proves and how a retry affects the report.
+policy:
+  allow_implicit_invocation: true

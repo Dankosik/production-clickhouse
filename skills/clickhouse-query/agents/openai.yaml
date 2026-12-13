@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Analytical SQL
+  short_description: Check metric accuracy, SQL semantics and export completeness
+  default_prompt: Use $clickhouse-query to trace this result to its source facts and test a distinguishing example.
+policy:
+  allow_implicit_invocation: true

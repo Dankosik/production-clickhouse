@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Schema & Recovery
+  short_description: Change a populated table or recover missing history
+  default_prompt: Use $clickhouse-change to plan a reversible change and show how to reconcile the old and new results.
+policy:
+  allow_implicit_invocation: true

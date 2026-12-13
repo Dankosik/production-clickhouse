@@ -1,0 +1,6 @@
+interface:
+  display_name: ClickHouse Analytics Review
+  short_description: Review a query, design or rollout against its promises
+  default_prompt: Use $clickhouse-analytics-review to review this proposal without edits and test the most consequential claim.
+policy:
+  allow_implicit_invocation: true

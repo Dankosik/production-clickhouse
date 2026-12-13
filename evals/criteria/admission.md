@@ -1,0 +1,1 @@
+Separate type validation, old data audit, CHECK vs ASSUME and cross-row uniqueness. Preserve zero vs bad input and test range. A SQL UDF expresses a calculation. Identify the transactional authority and check effects including the view before retry. No business-side double charge.

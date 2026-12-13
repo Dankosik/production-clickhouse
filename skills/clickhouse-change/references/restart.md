@@ -1,0 +1,11 @@
+# Partition the work by evidence of delivery
+
+Define a closed input prefix for every source partition. Event time cannot fence late arrivals. If installation can pause, buffer new work durably, drain and prove the boundary, install tail capture and resume. Otherwise start capture with intentional overlap, pin a consistent snapshot and remove duplicates by stable identity before aggregation. Verify the gap-free transition. Keep raw records, schema versions and dimension history long enough for retries.
+
+[restart.sql](restart.sql) illustrates one stream with a fence at 4, a quiet setup interval and unique immutable offsets. The live tail uses separate partitions. A late position 5 still belongs to the first business day. The runner kills a worker after replacing positions 1–2 and before recording progress. Rebuilding the complete closed partition makes that retry safe. Partition size two is only a fixture.
+
+Record range, source frontier, transformation version, target and observed verification per chunk. After a lost reply inspect the published rows. Replace only a complete, validated, closed segment with compatible structure and exclusive ownership. A zero-row rebuild may need explicit removal of an old group. Never replace a live partition from a stale snapshot. A mutable entity moving across groups needs old and new contributions reconciled together. Resolve versions over all relevant chunks before discarding detail.
+
+Stop on gaps, failed dependencies, unsupported schema, lag beyond the retained log or insufficient disk and merge capacity. Rate-limit so the tail can catch up. Compare an independent reconstruction with the shadow at the same frontier. Diff key sets in both directions, payloads and multiplicities, per-period totals and empty groups. Equal counts and grand totals can conceal a missing B and duplicate A of the same value.
+
+After catching up, switch a bounded reader, check caches and old clients, verify the next write, then expand. Track physical targets and dependencies by UUID where applicable. A local name swap cannot coordinate every replica, writer or consumer. Keep the old path current, or prove replay into it before reverting. Retire only after the rollback horizon, reconciliation and recovery evidence are accepted.

@@ -1,0 +1,1 @@
+An ingest service reads Kafka into ClickHouse. The same receipt appears at different offsets. One malformed record is quarantined. After a rebalance, the consumer reports a higher position and an older worker finishes late. The report adds all successful messages. Can we close this hour and replay the missing item? Give a decision trace. Analysis only.
