@@ -9,6 +9,6 @@ Fix the artifact revision, consumer promise and [evidence scope](../clickhouse-q
 
 Try a reachable failure at the disputed boundary. Would a different [arrival order](../clickhouse-ingest/SKILL.md), [compaction](../clickhouse-model/SKILL.md), [multiplicity](../clickhouse-query/SKILL.md), [refresh](../clickhouse-views/SKILL.md), [workload](../clickhouse-performance/SKILL.md) or [restart](../clickhouse-change/SKILL.md) overturn the claim? Check whether existing tests would catch it. Drop a suspicion if a verified invariant rules it out.
 
-Challenge the evidence as well as the design. Would a green check survive a missing source, an older cached generation or a repeated delivery replacing an equal amount? Verify the test still accepts a legitimate empty period or safe retry.
+Start with the claim a reader could infer from a passing check. A missing row and a duplicate of equal value can preserve both the total and the count. Compare the affected identities and contributions when that distinction matters. Would a green check survive a missing source, an older cached generation or a repeated delivery replacing an equal amount? Verify the test still accepts a legitimate empty period or safe retry.
 
 Lead with accept, change or unresolved. Anchor each material issue to a statement or step, reachable input, expected and actual or predicted outcome, and smallest useful remedy. Separate missing evidence from demonstrated defects. Preserve sound decisions. Keep changes outside a review-only assignment.
