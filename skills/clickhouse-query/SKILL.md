@@ -16,4 +16,4 @@ Use the [decision and evidence](references/decision.md). Derive the expected con
 - Did the report start drifting after precomputation? [View maintenance](../clickhouse-views/SKILL.md)
 - Is the answer agreed and the problem latency? [Performance](../clickhouse-performance/SKILL.md)
 
-Let names tell the reader what one row means, such as paid_order or active_customer_day. Put the policy where the grain changes. Compare rows with duplicates intact, then types, scale, nullability and promised order. Explain the smallest correction and the period it affects.
+Name each stage for what one row means, such as paid_order or active_customer_day. Put the policy where the grain changes. A maintainer tracing a wrong total should be able to locate the first stage where a retry becomes another contribution. Compare rows with duplicates intact, then types, scale, nullability and promised order. Explain the smallest correction and the period it affects.
